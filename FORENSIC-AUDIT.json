@@ -1,50 +1,8 @@
 {
-  "date": "2026-10-27",
-  "repository": "Clock-Chinese-Ke",
-  "id": "chinese-ke",
-  "name": "Traditional Chinese Hundred-Ke Clock",
-  "kind": "clock",
-  "base_commit": "ecd124eb00ff5a8f5c724518af3979a23c6d5a8b",
-  "model_checks": {
-    "repository": "Clock-Chinese-Ke",
-    "id": "chinese-ke",
-    "format_cases": 2824,
-    "format_failures": 0,
-    "tick_cases": 202,
-    "tick_failures": 0
-  },
-  "navigation": null,
-  "external_comparisons": [],
-  "undefined_behavior_and_invariants": {
-    "repository": "Clock-Chinese-Ke",
-    "operations": 6072,
-    "invariant_failures": 0,
-    "exit": 0
-  },
-  "locale_rendering": {
-    "locales": 13,
-    "cases": 156,
-    "failures": 0
-  },
-  "independent_fixture_count": 80,
-  "authority_fixture_count": 0,
-  "corrections": [],
-  "limitations": [
-    "Finite sampled checks establish only the stated model/ranges. They do not certify every historical region, all translations, every host ICU/CLDR release, or another operating system/architecture."
-  ],
-  "source_changes": [],
-  "baseline_cases_updated": 0,
-  "references": {
-    "calendrical": "https://reingold.co/calendars.shtml",
-    "convertdate": "https://convertdate.readthedocs.io/",
-    "ICU": "https://unicode-org.github.io/icu/userguide/datetime/calendar/",
-    "NOAA": "https://gml.noaa.gov/grad/solcalc/solareqns.PDF",
-    "USNO": "https://aa.usno.navy.mil/faq/GAST",
-    "NAOJ": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C7F6CCC02FCCEBCCC0A4C8C6FCCAEB.html",
-    "BWC": "https://bahai-library.com/pdf/uhj/uhj_bahai_dates_172-221.pdf",
-    "HKO": "https://www.hko.gov.hk/en/gts/time/conversion.htm",
-    "KASI": "https://astro.kasi.re.kr/life/pageView/5?search_year=2017&search_month=02&search_dp=1&search_check=G",
-    "HijriDate": "https://hijridate.readthedocs.io/en/stable/background.html",
-    "Persian": "https://github.com/unicode-org/icu/blob/main/icu4c/source/i18n/persncal.cpp"
-  }
+  "baseline": "77d3f29fc2cc4d235e0e42cbc883727067145d5f",
+  "version": "1.0.12",
+  "module_sha256": "6e0b96eea99ec4f24a0d876e69d937d10e05437e66447e43e2d8255d72801814",
+  "package_sha256": "0ca30a3c791488f4e32b355d7a3bf0836374968055760db1a8a5fd62399fa3b6",
+  "review": "Language selection checks the entire primary subtag without regard to ASCII case. ZH-TW selects the Chinese character, RU_ru.UTF-8 selects the Russian label and jaunty falls back to kè.",
+  "regression_test": "tests/clock-contract.cpp"
 }

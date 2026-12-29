@@ -1,42 +1,19 @@
-# Traditional Chinese Hundred-Ke Clock — computational and historical model
+# Reading the Traditional Chinese Hundred-Ke Clock
 
-| Field | Value |
-| --- | --- |
-| Stable provider ID | `chinese-ke` |
-| Resource kind | `clock` |
-| Canonical compiled name | `Traditional Chinese Hundred-Ke Clock.so` |
-| Intended installation | `/System/Resources/Clocks/Traditional Chinese Hundred-Ke Clock.so` |
+One ke is 1/100 of a nominal 24-hour day: 864 ordinary seconds, or 14 minutes 24 seconds. The display counts completed units from 00 to 99 and rolls over at local midnight.
 
-## Maintained model
+For Australian English, midnight is 00 kè, 06:00 is 25 kè, noon is 50 kè and 18:00 is 75 kè. At 00:14:24 the display advances from 00 to 01.
 
-Exactly one hundred kè divisions of the civil day.
+## Calculation
 
-## Historical scope / fidelity limitation
+The clock floor-divides the positive local civil microsecond phase by 864000000. It displays two decimal digits with a localised unit label (Chinese/Japanese character, Russian form, or romanised ke). Next-update delay is the remaining microseconds before the next ke boundary, rounded up to milliseconds.
 
-**Implemented interpretation:** Chinese hundred-kè time.
+## Limits
 
-**Fidelity boundary:** A Han-era-style model, not all historical 96-kè or variable traditions.
+This is a Han-era-style mathematical projection using modern supplied civil offset, not a reconstruction of every historical time system or an observed water-clock rate. The seconds toggle does not add finer units. Location coordinates are not needed.
 
-This is an account of the implemented model, not a claim that a particular mathematical projection was observed or officially used in every historical period. Where the source model uses approximations, retrospective continuation or external ICU/CLDR authorities, that distinction must remain explicit.
+## Background
 
-## Observable behaviour
+The hundred-ke division is a historical Chinese convention associated with systems such as water clocks. Other periods employed differing counts, including 96-ke schemes. They are not interchangeable with this model.
 
-The clock owns both its notation and next-visible-tick scheduling. It does not require user-supplied geographic coordinates for its stated model. Elapsed-duration calculations in Common do not provide a fallback absolute clock-face implementation.
-
-## Unsupported inputs and reproducibility
-
-Missing providers are unavailable; consumers must not substitute a different provider with a similar name. Malformed or out-of-range inputs must return an explicit failure without modifying outputs. Module metadata must convey its true ID and kind, independent of filename ordering.
-
-## Provenance
-
-The model and boundary above are documented from the current resource build map, Calendar model matrix and Common historical-fidelity audit. Independent qualification and unresolved limitations are now recorded in [the forensic audit](FORENSIC-AUDIT.md).
-
-- [Libraries/Common temporal sources](https://github.com/Infiltrator-Projects/Libraries/tree/main/resources/temporal)
-- [Current canonical build catalogue](https://github.com/Infiltrator-Projects/Libraries/blob/main/resources/temporal/Makefile)
-- [Calendar chronology and clock models](https://github.com/Infiltrator-Projects/Calendar/blob/main/docs/MODELS.md)
-- [Historical fidelity audit](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_HISTORICAL_FIDELITY.md)
-- [Temporal discovery and executable provider ABI](https://github.com/Infiltrator-Projects/Libraries/blob/main/docs/TEMPORAL_PROVIDERS.md)
-
-## Source provenance
-
-The original Common 1.19.78 extraction is historical evidence. Current builds use the authoritative pinned Common submodule. See [source record](../SOURCE.md) and [recorded results](../VALIDATION-RESULTS.json). The operational model, worked examples and limitations are maintained in [GUIDE.json](GUIDE.json).
+The model is implemented in [clock.hpp](../src/clock.hpp) and checked separately in [reference.hpp](../tests/reference.hpp).
