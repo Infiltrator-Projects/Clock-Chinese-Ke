@@ -1,3 +1,5 @@
+> Historical record from an earlier revision. Its test paths, dependencies and results belong to that revision. See the [current reference and test scope](reference/COVERAGE.md).
+
 # Review of 1.0.12
 
 Language selection checks the entire primary subtag without regard to ASCII case. ZH-TW selects the Chinese character, RU_ru.UTF-8 selects the Russian label and jaunty falls back to kè.
