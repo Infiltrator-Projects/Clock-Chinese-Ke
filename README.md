@@ -2,11 +2,8 @@
 
 Kè is a traditional subdivision associated with measured intervals and water clocks. The daily total changed across periods. The hundred-kè scheme and the later ninety-six-kè scheme imply different durations. The resource selects a hundred equal intervals aligned to the local civil day.
 
-The InfiltratorOS clock resource `chinese-ke` implements the [Traditional Chinese Hundred-Ke Clock reference](docs/reference/README.md). The reference covers the selected historical convention, calculations, numerical limits, worked examples, vocabulary, public interface and sources.
+The InfiltratorOS clock resource `chinese-ke` implements the rules in the [Traditional Chinese Hundred-Ke Clock manual](docs/GUIDE.pdf). The PDF includes the historical convention, calculations, numerical limits, worked examples, vocabulary, public interface, reconstruction procedure, tests and sources.
 
-- [Offline reconstruction and independent testing](docs/reference/REBUILD.md)
-- [Feature and evidence register](docs/reference/COVERAGE.md)
-- [Illustrated reading guide](docs/GUIDE.pdf)
 - [Source history](SOURCE.md)
 
 ## Build and verify

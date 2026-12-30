@@ -1,6 +1,6 @@
 # Traditional Chinese Hundred-Ke Clock · model
 
-[Complete reference](reference/README.md) · [Rebuild and test](reference/REBUILD.md) · [Coverage register](reference/COVERAGE.md)
+[Reference manual, reconstruction and verification (PDF)](GUIDE.pdf)
 
 Kè is a traditional subdivision associated with measured intervals and water clocks. The daily total changed across periods. The hundred-kè scheme and the later ninety-six-kè scheme imply different durations. The resource selects a hundred equal intervals aligned to the local civil day.
 
