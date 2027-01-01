@@ -23,3 +23,7 @@ The portable resource is `build/Traditional Chinese Hundred-Ke Clock.so`. Use `m
 ## Model boundary
 
 This digital index is zero-based. Some historical sources number the current subdivision from one or use subdivisions within each double hour. The illustrated convention must accompany the number.
+
+## Installed files
+
+The portable and native packages install `/System/Libraries/Clocks/Traditional Chinese Hundred-Ke.so` and `/System/Resources/Manuals/Clocks/Traditional Chinese Hundred-Ke.pdf`. The package identifier remains `clock-chinese-ke`.
